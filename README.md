@@ -21,14 +21,14 @@ Pourquoi le Terminal : Murmur n'est pas notarisé par Apple. Téléchargé par u
 
 ## Premier lancement
 
-Une seule fenêtre liste ce qu'il faut, et installe ce qui manque après un clic :
+Quatre étapes courtes, montrées au premier lancement, même si Murmur était déjà réglé sur ce Mac (vos réglages sont alors repris, et ce qui est déjà installé apparaît « détecté », sans rien retélécharger) :
 
-- votre prénom et le dossier où ranger les notes (n'importe quel dossier : un vault Obsidian, iCloud, Documents…) ;
-- uv et Python, la séparation des voix, Ollama et son modèle de résumé ;
-- le micro et les notifications ;
-- facultatif : l'extension Google Meet, qui lit qui parle dans les sous-titres pour nommer les voix.
+1. **Vous** : votre prénom, le dossier où ranger les notes (n'importe quel dossier : un vault Obsidian, iCloud, Documents…) et leur format.
+2. **Les modèles et les outils**, tous locaux : le modèle de transcription d'Apple, senko pour séparer et reconnaître les voix, Ollama et son modèle de langue pour résumer. Ce qui manque s'installe en un clic. En option : whisper (transcription qualité) et l'anti-écho.
+3. **Les autorisations** : micro, notifications, agenda (facultatif).
+4. **Google Meet** (facultatif) : l'extension qui lit qui parle dans les sous-titres, installée en trois gestes.
 
-On la retrouve plus tard dans **Murmur › Vérifier l'installation…**.
+On les retrouve plus tard dans **Murmur › Vérifier l'installation…**.
 
 ## Mises à jour
 
