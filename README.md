@@ -1,37 +1,49 @@
-# Murmur — versions
+<p align="center">
+  <img src=".github/readme/banner.png" alt="Murmur — réunions transcrites et résumées, en local." width="100%">
+</p>
 
-Murmur enregistre vos réunions (votre micro et l'audio des autres, sur deux pistes), les transcrit, sépare les voix, les résume et range une note dans le dossier de votre choix. **Tout se passe sur votre Mac, hors ligne** : aucun audio ni transcript ne quitte la machine.
+<p align="center">
+  <sub>macOS 26 · Apple Silicon (M1 ou plus récent) · ~10 Go libres · hors ligne</sub><br>
+  <sub><a href="https://github.com/junedad/murmur-releases/releases/latest">Dernière version</a> · <a href="#installer">Installer</a> · <a href="#premier-lancement">Premier lancement</a> · <a href="#mises-à-jour">Mises à jour</a></sub>
+</p>
 
-Ce dépôt ne contient que les versions construites de l'app. Le code est privé.
+Murmur enregistre une réunion sur deux pistes, la transcrit, sépare les voix, la résume et range une note dans le dossier de votre choix. Sans bot dans l'appel, sans serveur : aucun audio ni transcript ne quitte votre Mac. Ce dépôt ne contient que l'app construite ; le code est privé.
 
-## Prérequis
+## En bref
 
-- Un Mac Apple Silicon (M1 ou plus récent), **macOS 26 ou plus**.
-- ~10 Go libres pour le modèle de résumé, téléchargé au premier lancement.
+| Étape | Comment |
+|---|---|
+| **Capture** | Votre micro et l'audio des autres, chacun sur sa piste. Fin de réunion détectée. |
+| **Transcription** | Le modèle d'Apple, sur l'appareil. whisper en option, pour la qualité. |
+| **Qui parle** | Les voix sont séparées puis reconnues d'une réunion à l'autre ; l'extension Meet lit les noms. |
+| **Résumé** | Un modèle local par Ollama : TL;DR, décisions, engagements, points à revoir. |
+| **Note** | Dans le dossier de votre choix : vault Obsidian, iCloud, Documents… |
 
 ## Installer
 
-Dans le Terminal :
-
-```bash
+```sh
 curl -fsSL https://github.com/junedad/murmur-releases/releases/latest/download/Murmur.zip -o /tmp/Murmur.zip && ditto -x -k /tmp/Murmur.zip /Applications && open /Applications/Murmur.app
 ```
 
-Pourquoi le Terminal : Murmur n'est pas notarisé par Apple. Téléchargé par un navigateur, macOS le bloque (« Murmur ne peut pas être ouvert »). Si vous passez quand même par le navigateur : décompresser, glisser Murmur dans Applications, l'ouvrir une fois, puis **Réglages Système › Confidentialité et sécurité › Ouvrir quand même**.
+Murmur n'est pas notarisé par Apple : téléchargé par un navigateur, macOS le bloque. Par le navigateur quand même : décompresser, glisser dans Applications, l'ouvrir une fois, puis **Réglages Système › Confidentialité et sécurité › Ouvrir quand même**.
 
 ## Premier lancement
 
-Quatre étapes courtes, montrées au premier lancement, même si Murmur était déjà réglé sur ce Mac (vos réglages sont alors repris, et ce qui est déjà installé apparaît « détecté », sans rien retélécharger) :
+| Étape | Ce qu'on y règle |
+|---|---|
+| **Vous** | Votre prénom, le dossier des notes et leur format. |
+| **Modèles et outils** | Transcription d'Apple, séparation des voix, Ollama et son modèle : ce qui manque s'installe en un clic. |
+| **Autorisations** | Micro, notifications, agenda (facultatif). |
+| **Google Meet** | L'extension qui lit qui parle dans les sous-titres (facultative), en trois gestes. |
 
-1. **Vous** : votre prénom, le dossier où ranger les notes (n'importe quel dossier : un vault Obsidian, iCloud, Documents…) et leur format.
-2. **Les modèles et les outils**, tous locaux : le modèle de transcription d'Apple, senko pour séparer et reconnaître les voix, Ollama et son modèle de langue pour résumer. Ce qui manque s'installe en un clic. En option : whisper (transcription qualité) et l'anti-écho.
-3. **Les autorisations** : micro, notifications, agenda (facultatif).
-4. **Google Meet** (facultatif) : l'extension qui lit qui parle dans les sous-titres, installée en trois gestes.
-
-On les retrouve plus tard dans **Murmur › Vérifier l'installation…**.
+Montré au premier lancement, même sur un Mac déjà réglé : vos réglages sont repris et ce qui est là apparaît « détecté », sans rien retélécharger. À retrouver dans **Murmur › Vérifier l'installation…**
 
 ## Mises à jour
 
-Murmur cherche une nouvelle version une fois par jour (Réglages › Mises à jour) et s'installe après un clic, jamais pendant un enregistrement. Chaque version porte la somme SHA-256 de son archive, vérifiée avant l'installation.
+| Quoi | Détail |
+|---|---|
+| **Quand** | Une recherche par jour (Réglages › Mises à jour), installée après un clic, jamais pendant un enregistrement. |
+| **Contrôle** | Chaque version porte la somme SHA-256 de son archive, vérifiée avant l'installation. |
+| **Autorisations** | macOS peut redemander le micro et l'audio des autres : l'app n'est signée que localement. |
 
-Après une mise à jour, macOS peut redemander l'accès au micro et à l'audio des autres : l'app n'est signée que localement.
+<sub>Murmur est un projet personnel, sans télémétrie. Les versions et leurs notes : <a href="https://github.com/junedad/murmur-releases/releases">Releases</a>.</sub>
